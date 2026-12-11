@@ -1,5 +1,7 @@
 class_name Pipe
 
+signal value_changed(new_value: float)
+
 var couplings: Array[Pipe]
 var priority: int = 0
 var base: Variant:
@@ -10,13 +12,17 @@ var value: Variant:
 	get:
 		if _dirty or not value:
 			value = _fill(base)
+			if min_zero: value = max(value, 0)
+			value_changed.emit(value)
 			_dirty = false
 		return value
+var min_zero: bool
 
 var _dirty: bool = true
 
-func _init(_base: Variant = 0) -> void:
+func _init(_base: Variant = 0, _min_zero: bool = true) -> void:
 	base = _base
+	min_zero = _min_zero
 	flush()
 
 func _fill(start_value: Variant) -> Variant:
