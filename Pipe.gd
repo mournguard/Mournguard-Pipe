@@ -48,7 +48,7 @@ func flush() -> void:
 	_dirty = true
 
 func add(coupling: Pipe) -> bool:
-	if couplings.find(coupling) == -1: return false
+	if couplings.has(coupling): return false
 	couplings.push_back(coupling)
 	_dirty = true
 	return true
